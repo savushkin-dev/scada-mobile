@@ -34,8 +34,8 @@ make docker-dev-up   # или проверь docker ps
 **Важно:** `make back-run` использует PowerShell синтаксис и НЕ работает в bash. Запускай напрямую через Gradle:
 
 ```bash
-export JWT_ACCESS_SECRET="$(openssl rand -base64 32)"
-export JWT_REFRESH_SECRET="$(openssl rand -base64 32)"
+export JWT_ACCESS_SECRET="<локальный секрет>"
+export JWT_REFRESH_SECRET="<локальный секрет>"
 cd backend && ./gradlew bootRun --args='--spring.profiles.active=dev'
 ```
 
@@ -157,7 +157,7 @@ ps -W | grep java
 
 | Ошибка | Причина | Решение |
 |--------|---------|---------|
-| `JWT_ACCESS_SECRET env var is not set` | Не заданы секреты | `export JWT_ACCESS_SECRET=...` перед запуском |
+| `JWT_ACCESS_SECRET env var is not set` | Не заданы секреты | `export JWT_ACCESS_SECRET="<локальный секрет>"` перед запуском |
 | `Invalid CORS request` (403) | Метод/заголовок не в `allowed-methods`/`allowed-headers` | Добавить в `application.yaml`, рестарт |
 | `Content-Range header is missing` | Бэкенд не возвращает заголовок | Добавить в `AdminReadController.pageResponse()` и `application.yaml` exposed-headers |
 | `Sort expression must only contain property references` | React Admin шлёт `sort=["id","ASC"]` | Кастомный `getList` в `dataProvider.ts` — преобразовать в `sort=id,asc&page=0&size=10` |
